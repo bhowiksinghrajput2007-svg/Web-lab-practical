@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .buttons {
+            margin-top: 15px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2>Simple Calculator</h2>
+        <input type="number" id="num1" placeholder="Enter first number">
+        <input type="number" id="num2" placeholder="Enter second number">
+
+        <div class="buttons">
+            <button id="addBtn">+</button>
+            <button id="subBtn">-</button>
+            <button id="mulBtn">×</button>
+            <button id="divBtn">÷</button>
+        </div>
+
+        <p id="result">Result: --</p>
+    </div>
+
+    <script>
+        const num1Input = document.getElementById("num1");
+        const num2Input = document.getElementById("num2");
+        const resultDisplay = document.getElementById("result");
+
+        function getNumbers() {
+            const a = parseFloat(num1Input.value);
+            const b = parseFloat(num2Input.value);
+            return { a, b };
+        }
+
+        function addNumbers(a, b) {
+            return a + b;
+        }
+
+        function subtractNumbers(a, b) {
+            return a - b;
+        }
+
+        function multiplyNumbers(a, b) {
+            return a * b;
+        }
+
+        function divideNumbers(a, b) {
+            if (b === 0) {
+                return "Error: Cannot divide by zero!";
+            }
+            return a / b;
+        }
+
+        function showResult(operationFn) {
+            const { a, b } = getNumbers();
+            if (isNaN(a) || isNaN(b)) {
+                resultDisplay.textContent = "Please enter both valid numbers.";
+                return;
+            }
+            const output = operationFn(a, b);
+            resultDisplay.textContent = "Result: " + output;
+        }
+
+        document.getElementById("addBtn").addEventListener("click", function () {
+            showResult(addNumbers);
+        });
+
+        document.getElementById("subBtn").addEventListener("click", function () {
+            showResult(subtractNumbers);
+        });
+
+        document.getElementById("mulBtn").addEventListener("click", function () {
+            showResult(multiplyNumbers);
+        });
+
+        document.getElementById("divBtn").addEventListener("click", function () {
+            showResult(divideNumbers);
+        });
+    </script>
+</body>
+</html>
